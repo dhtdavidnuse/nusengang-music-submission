@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nusengang Musik Einreichung</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <h1>Nusengang Musik Einreichung</h1>
+
+  <form id="submissionForm" action="/submit" method="POST" enctype="multipart/form-data">
+
+    <label for="submitterName">Wer bist du? (Vor- und Nachname): *</label>
+    <input type="text" id="submitterName" name="submitterName" required />
+
+    <label for="releaseTitle">Release-Titel: *</label>
+    <input type="text" id="releaseTitle" name="releaseTitle" required />
+
+    <label for="releaseDate">Release-Datum: * (min. 2 Wochen in der Zukunft)</label>
+    <input type="date" id="releaseDate" name="releaseDate" required />
+
+    <label for="originalReleaseDate">Original Release Datum (optional, nur bei Reupload):</label>
+    <input type="date" id="originalReleaseDate" name="originalReleaseDate" />
+
+    <label>Weitere Hauptkünstler (max. 2):</label>
+    <input type="text" name="additionalMainArtists" />
+    <input type="text" name="additionalMainArtists" />
+
+    <label>Remixer (max. 2):</label>
+    <input type="text" name="remixers" />
+    <input type="text" name="remixers" />
+
+    <label for="albumCover">Album Cover (jpg, 3000x3000px max): *</label>
+    <input type="file" id="albumCover" name="albumCover" accept=".jpg,.jpeg" required />
+
+    <label for="licenseFiles">Lizenz-Dateien (wenn nötig):</label>
+    <input type="file" id="licenseFiles" name="licenseFiles" multiple />
+
+    <label for="trackFiles">Track Dateien (mp3, wav oder zip): *</label>
+    <input type="file" id="trackFiles" name="trackFiles" multiple required />
+
+    <button type="submit">Einreichen</button>
+
+  </form>
+
+  <script>
+    const form = document.getElementById('submissionForm');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const data = new FormData(form);
+      fetch('/submit', {
+        method: 'POST',
+        body: data
+      })
+      .then(res => res.json())
+      .then(res => alert(res.message || JSON.stringify(res)))
+      .catch(err => alert('Fehler beim Senden: ' + err));
+    });
+  </script>
+</body>
+</html>
